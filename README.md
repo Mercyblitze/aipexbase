@@ -162,3 +162,26 @@ AIPEXBASE is committed to becoming the infrastructure and industry standard for 
 ```
 
 Join them! Start with a [good first issue](https://github.com/Mercyblitze/aipexbase/issues?q=label%3A%22good+first+issue%22).
+
+
+## Install on Kubernetes
+
+### Helm (simplest)
+```bash
+helm repo add repo https://charts.example.com
+helm repo update
+helm install my-aipexbase repo/aipexbase \
+  --set env.aipexbase_JWT_SECRET=$(openssl rand -hex 32)
+```
+
+### kubectl (raw manifests)
+```bash
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/configmap.yaml
+kubectl create secret generic aipexbase-secret --from-literal=jwt-secret=$(openssl rand -hex 32)
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
+kubectl apply -f k8s/ingress.yaml
+```
+
+Wait for rollout: `kubectl rollout status deploy/aipexbase -n aipexbase`
