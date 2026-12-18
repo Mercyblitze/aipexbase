@@ -185,3 +185,10 @@ kubectl apply -f k8s/ingress.yaml
 ```
 
 Wait for rollout: `kubectl rollout status deploy/aipexbase -n aipexbase`
+
+
+## ✨ Contributors
+Thanks to all people who contributed to this project!
+[![Contributors](https://contrib.rocks/image?repo=Mercyblitze/aipexbase)](https://github.com/Mercyblitze/aipexbase/graphs/contributors)
+## 📄 License
+MIT
